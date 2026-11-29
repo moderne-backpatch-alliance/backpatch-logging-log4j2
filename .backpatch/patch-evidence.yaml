@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.24.3.1-backpatch-00007
+release: 2.24.3.1-backpatch-00008
 baseline: v2.24.3+backpatch.baseline
 fixes:
   - cve: CVE-2026-34480
@@ -50,12 +50,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: New in this release; ported onto 2.24.3; fixed at 2.24.3.1-backpatch-00007 (backpatch-logging-log4j2@0612a96).
+    note: Carried from 2.24.3.1-backpatch-00007; ported onto 2.24.3; fixed at 2.24.3.1-backpatch-00007 (backpatch-logging-log4j2@0612a96).
+  - cve: CVE-2026-34481
+    upstream_fix_url: https://github.com/apache/logging-log4j2/commit/2c4dd1db372c59ad73aca88e281635fe30072268
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34481
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logging-log4j2/commit/f97d325
+    basis: adapted
+    artifacts:
+      - org.apache.logging.log4j:log4j-layout-template-json
+    note: New in this release; ported onto 2.24.3; fixed at 2.24.3.1-backpatch-00008 (backpatch-logging-log4j2@f97d325).
 tests:
-  commit: 0612a96c27d421288d5e6bf2f15cf7211d83d0fe
-  command: "mvn -B -T1 -t <JDK 8 toolchains file> -Pjava8-tests,!java8-incompat-fixes -Dsite-logback.version=1.5.6 -Dossindex.skip=true -pl :log4j-api-java9,:log4j-core-java9,:log4j-core-test,:log4j-1.2-api -am -Dmaven.test.failure.ignore=true clean package"
-  runtime: "Maven runs on OpenJDK 17.0.16; tests run on the JDK 8 toolchain, 1.8.0_382, except the Java 9 modules; Apache Maven 3.9.16"
-  report: log4j-core-2.24.3.1-backpatch-00007-tests.zip
-  report_sha256: 13753c98d28fc485ec25a87bcfb75a8ce14a86d655bb49143592c1bc09be2adf
+  commit: f97d325a4ba92f1a56eac668d59dfb6b5de4f28b
+  command: mvn -B -T1 -ntp -t -Pjava8-tests,!java8-incompat-fixes -Dossindex.skip=true -Dsite-logback.version=1.5.6 -Dspotless.check.skip=true -Drevapi.skip=true -Dbnd.baseline.skip=true -Drat.skip=true -pl :log4j-api-java9,:log4j-core-java9,:log4j-layout-template-json-test -am -Dmaven.test.failure.ignore=true clean package
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: log4j-layout-template-json-2.24.3.1-backpatch-00008-tests.zip
+  report_sha256: f04febce08b223e0daffee1dcd313d869c3582c349e27bb6d4cdaaf2a2f667df
   result: pass
-  note: 3617 tests at the patch commit, 40 of them skipped by the suite, 0 failed, 0 errors.
+  note: 3944 tests at the patch commit, 40 of them skipped by the suite, 0 failed, 0 errors.
