@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.20.0.1-backpatch-00002
+release: 2.20.0.1-backpatch-00003
 baseline: v2.20.0+backpatch.baseline
 fixes:
   - cve: CVE-2025-68161
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: New in this release; ported onto 2.20.0; fixed at 2.20.0.1-backpatch-00002 (backpatch-logging-log4j2@182c9a0).
+    note: Carried from 2.20.0.1-backpatch-00002; ported onto 2.20.0; fixed at 2.20.0.1-backpatch-00002 (backpatch-logging-log4j2@182c9a0).
+  - cve: CVE-2026-34479
+    upstream_fix_url: https://github.com/apache/logging-log4j2/commit/25043cfad1bac2e43ebc4638450cbb73c51451c4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34479
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logging-log4j2/commit/462416c
+    basis: adapted
+    artifacts:
+      - org.apache.logging.log4j:log4j-core
+    note: New in this release; ported onto 2.20.0; fixed at 2.20.0.1-backpatch-00003 (backpatch-logging-log4j2@462416c).
 tests:
-  commit: 182c9a09d3e1ae482e2caa592922e69793957a29
-  command: mvn -B -T1 -ntp -t -Dossindex.skip=true -Dspotless.check.skip=true -Drat.skip=true -pl :log4j-api-java9,:log4j-core-java9,:log4j-core,:log4j-core-test -am -Dmaven.test.failure.ignore=true clean test
+  commit: 462416ceb2edb9a8e2bc74b34b2f01e372954b35
+  command: mvn -B -T1 -ntp -t -Dossindex.skip=true -Dspotless.check.skip=true -Drat.skip=true -pl :log4j-api-java9,:log4j-core-java9,:log4j-core,:log4j-core-test -am -pl :log4j-1.2-api -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: log4j-core-2.20.0.1-backpatch-00002-tests.zip
-  report_sha256: 820611c4b95539bfd5289d9f5cdf080259472102fc44abe30828b6946f8f7f12
+  report: log4j-core-2.20.0.1-backpatch-00003-tests.zip
+  report_sha256: 8595d912d808d42e21355581526c90a64d2594bdcf5bb55db6f2daf8aa39753c
   result: pass
-  note: 3177 tests at the patch commit, 17 of them skipped by the suite, 0 failed, 0 errors.
+  note: 3591 tests at the patch commit, 22 of them skipped by the suite, 0 failed, 0 errors.
