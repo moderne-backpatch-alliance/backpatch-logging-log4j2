@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.12.4.1-backpatch-00003
+release: 2.12.4.1-backpatch-00004
 baseline: v2.12.4+backpatch.baseline
 fixes:
   - cve: CVE-2025-68161
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: New in this release; ported onto 2.12.4; fixed at 2.12.4.1-backpatch-00003 (backpatch-logging-log4j2@c3243c8).
+    note: Carried from 2.12.4.1-backpatch-00003; ported onto 2.12.4; fixed at 2.12.4.1-backpatch-00003 (backpatch-logging-log4j2@c3243c8).
+  - cve: CVE-2026-34480
+    upstream_fix_url: https://github.com/apache/logging-log4j2/commit/4f5014229825d8be977662e0743205bb8a67f989
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-34480
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logging-log4j2/commit/2cf6be9
+    basis: adapted
+    artifacts:
+      - org.apache.logging.log4j:log4j-core
+    note: New in this release; ported onto 2.12.4; fixed at 2.12.4.1-backpatch-00004 (backpatch-logging-log4j2@2cf6be9).
 tests:
-  commit: c3243c8704f463f38fde001023f88fdc09c38f8d
+  commit: 2cf6be9476ec5e21f9648c4c8734cd592847215f
   command: mvn -B -T1 -ntp -t -Drat.skip=true -Drevapi.skip=true -pl :log4j-api-java9,:log4j-core-java9,:log4j-core -am -pl :log4j-1.2-api -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: log4j-core-2.12.4.1-backpatch-00003-tests.zip
-  report_sha256: 9ec0eabb4e3680df9042b319fbf9a90a72062d61611e693f6f88ce093a595fd2
+  report: log4j-core-2.12.4.1-backpatch-00004-tests.zip
+  report_sha256: c734872de24d47847c927418449f7e89ea66a4883496fdd660d5194c4f19613a
   result: pass
-  note: 2916 tests at the patch commit, 24 of them skipped by the suite, 0 failed, 0 errors.
+  note: 2936 tests at the patch commit, 24 of them skipped by the suite, 0 failed, 0 errors.
