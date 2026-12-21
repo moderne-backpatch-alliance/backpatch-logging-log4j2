@@ -23,6 +23,11 @@ import java.net.UnknownHostException;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 
+import org.apache.logging.log4j.core.config.DefaultConfiguration;
+import org.apache.logging.log4j.core.config.Node;
+import org.apache.logging.log4j.core.config.plugins.util.PluginBuilder;
+import org.apache.logging.log4j.core.config.plugins.util.PluginManager;
+import org.apache.logging.log4j.core.config.plugins.util.PluginType;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -134,5 +139,20 @@ public class SslConfigurationTest {
         final SslConfiguration sslConf = SslConfiguration.createSSLConfiguration(null, ksc, null);
         final SSLSocketFactory factory = sslConf.getSslSocketFactory();
         Assert.assertNotNull(factory);
+    }
+
+    @Test
+    public void verifyHostNameFromXml() {
+        final PluginManager pluginManager = new PluginManager(Node.CATEGORY);
+        pluginManager.collectPlugins();
+        final PluginType<?> pluginType = pluginManager.getPluginType("Ssl");
+        Assert.assertNotNull(pluginType);
+        final Node ssl = new Node(null, pluginType.getElementName(), pluginType);
+        ssl.getAttributes().put("verifyHostName", "true");
+        final PluginBuilder builder = new PluginBuilder(pluginType);
+        final SslConfiguration sslConfiguration = (SslConfiguration) builder.withConfigurationNode(ssl)
+                .withConfiguration(new DefaultConfiguration())
+                .build();
+        Assert.assertTrue(sslConfiguration.isVerifyHostName());
     }
 }
