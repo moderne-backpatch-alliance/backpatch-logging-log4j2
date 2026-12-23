@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.20.0.1-backpatch-00004
+release: 2.20.0.1-backpatch-00005
 baseline: v2.20.0+backpatch.baseline
 fixes:
   - cve: CVE-2025-68161
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.logging.log4j:log4j-core
-    note: New in this release; ported onto 2.20.0; fixed at 2.20.0.1-backpatch-00004 (backpatch-logging-log4j2@75d6e19).
+    note: Carried from 2.20.0.1-backpatch-00004; ported onto 2.20.0; fixed at 2.20.0.1-backpatch-00004 (backpatch-logging-log4j2@75d6e19).
+  - cve: CVE-2026-49844
+    upstream_fix_url: https://github.com/apache/logging-log4j2/commit/feadf8eb0b4acb6ddfa4c0ab2bbc6d88b8e12d82
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-49844
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-logging-log4j2/commit/8824fed
+    basis: adapted
+    artifacts:
+      - org.apache.logging.log4j:log4j-api
+    note: New in this release; ported onto 2.20.0; fixed at 2.20.0.1-backpatch-00005 (backpatch-logging-log4j2@8824fed).
 tests:
-  commit: 75d6e19bc392fce7d28115f47cd36d34f7a28fc9
-  command: mvn -B -T1 -ntp -t -Dossindex.skip=true -Dspotless.check.skip=true -Drat.skip=true -pl :log4j-api-java9,:log4j-core-java9,:log4j-core,:log4j-core-test -am -pl :log4j-1.2-api -Dmaven.test.failure.ignore=true clean test
+  commit: 8824fed272fd158614b7c886d5ea8a0d65fab054
+  command: mvn -B -T1 -ntp -t -Dossindex.skip=true -Dspotless.check.skip=true -Drat.skip=true -pl :log4j-api-java9,:log4j-api,:log4j-api-test -am -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: log4j-core-2.20.0.1-backpatch-00004-tests.zip
-  report_sha256: 43a0de9a6b2337489233e186ddb1cae5933fbcf3ff3795e188206670b8d0825a
+  report: log4j-api-2.20.0.1-backpatch-00005-tests.zip
+  report_sha256: 2194065b331545d9a18ca87853174ef6f6fd1481949cc2b48bcad8d56f1da417
   result: pass
-  note: 3601 tests at the patch commit, 22 of them skipped by the suite, 0 failed, 0 errors.
+  note: 701 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. 6 of 30 of CVE-2026-49844's tests fail without the fix and pass with it (MapMessageTest#testJsonFormatterDoubleNonFiniteSupport(double)[1], MapMessageTest#testJsonFormatterDoubleNonFiniteSupport(double)[2], MapMessageTest#testJsonFormatterDoubleNonFiniteSupport(double)[3], ...).
